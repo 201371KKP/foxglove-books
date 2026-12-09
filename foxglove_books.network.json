@@ -1,6 +1,6 @@
 {
   "link_labels": {
-    "http://127.0.0.1:8081/tide_crumb_cafe": "Tide & Crumb Café"
+    "https://leafy-tiramisu-7bc174.netlify.app/tide_crumb_cafe": "Tide & Crumb Café"
   },
   "llm_config": {
     "model_name": "alibaba/qwen3.8-flash"
@@ -83,7 +83,7 @@
       "name": "foxglove_club",
       "tools": [
         "foxglove_bookseller",
-        "http://127.0.0.1:8081/tide_crumb_cafe"
+        "https://leafy-tiramisu-7bc174.netlify.app/tide_crumb_cafe"
       ]
     }
   ]
