@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "foxglove_books",
+        "foxglove_coordinator"
+      ],
+      "front_man": "foxglove_coordinator",
+      "network": "foxglove_books",
+      "url": "foxglove_books"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
