@@ -1,0 +1,46 @@
+:root { --primary: #2f5d3a; --accent: #b7791f; --bg: #faf7f0; --card: #ffffff; --ink: #22301f; --muted: #6b7268; --line: #e3ddd0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header { background: var(--primary); color: #fff; padding: 1.5rem 1rem 1rem; }
+header h1 { margin: 0; font-size: 2rem; letter-spacing: .02em; }
+.tagline { margin: .25rem 0; font-style: italic; opacity: .9; }
+.shop-state { margin: .5rem 0 0; font-size: .9rem; opacity: .85; }
+main { max-width: 1080px; margin: 0 auto; padding: 1rem; display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 860px) { main { grid-template-columns: 2fr 1fr; } #assistant { grid-column: 1 / -1; } }
+h2 { color: var(--primary); border-bottom: 2px solid var(--line); padding-bottom: .3rem; }
+.grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.book { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem; }
+.book h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.author { margin: 0; color: var(--muted); font-size: .9rem; }
+.meta { margin: .4rem 0; font-size: .85rem; }
+.price { font-weight: bold; }
+.stock { font-weight: normal; color: var(--muted); font-size: .85rem; }
+button { cursor: pointer; background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: .5rem .9rem; font-size: .95rem; }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: .5; cursor: default; }
+#basket-box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; height: fit-content; }
+.fine { font-size: .85rem; color: var(--muted); }
+.chat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-height: 220px; max-height: 420px; overflow-y: auto; padding: .8rem; display: flex; flex-direction: column; gap: .6rem; }
+.msg { padding: .6rem .8rem; border-radius: 8px; max-width: 90%; white-space: pre-wrap; }
+.msg-user { background: #e8efe4; align-self: flex-end; }
+.msg-assistant { background: #f3ede0; align-self: flex-start; }
+.msg-system { background: transparent; border: 1px dashed var(--line); color: var(--muted); font-size: .9rem; align-self: stretch; }
+.samples { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+.samples button { background: #fff; color: var(--primary); border: 1px solid var(--primary); font-size: .85rem; padding: .35rem .6rem; }
+#chat-form { display: flex; gap: .5rem; margin-top: .5rem; }
+#chat-input { flex: 1; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin-top: .8rem; }
+details summary { cursor: pointer; font-weight: bold; color: var(--primary); }
+#model-settings label { display: block; margin: .5rem 0; font-size: .95rem; }
+#model-settings input[type="url"], #model-settings input[type="text"], #model-settings input[type="password"] { display: block; width: 100%; padding: .5rem; margin-top: .2rem; border: 1px solid var(--line); border-radius: 6px; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.trace { font-family: ui-monospace, monospace; font-size: .8rem; max-height: 260px; overflow-y: auto; white-space: pre-wrap; }
+.trace-consent, .trace-confirm { color: #8a5a00; }
+.trace-receipt { color: var(--primary); font-weight: bold; }
+.trace-error { color: #a00; }
+.consent-card, .confirm-card { background: #fff8e1; border: 2px solid var(--accent); border-radius: 8px; padding: .9rem; margin-top: .7rem; }
+.consent-card .preview, .confirm-card pre { background: #fff; border: 1px solid var(--line); padding: .5rem; border-radius: 4px; }
+.peer-book-btn { background: var(--accent); margin-top: .5rem; }
+.status { font-size: .9rem; color: var(--muted); }
+footer { max-width: 1080px; margin: 0 auto; padding: 1rem; font-size: .85rem; color: var(--muted); }
+footer a { color: var(--primary); }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxglove Books — an open agentic bookshop</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>Foxglove Books</h1>
+  <p class="tagline">An independent bookshop where the bookseller is an agent.</p>
+  <p id="shop-state" class="shop-state"></p>
+</header>
+
+<main>
+  <section id="catalog" aria-label="Catalogue">
+    <h2>On the shelves</h2>
+    <div id="catalog-grid" class="grid"></div>
+  </section>
+
+  <aside id="basket-box" aria-label="Basket">
+    <h2>Your basket</h2>
+    <div id="basket"><p>Your basket is empty.</p></div>
+    <p class="fine">Demo basket: reserving books holds them at the shop for pickup. No money changes hands.</p>
+  </aside>
+
+  <section id="assistant" aria-label="Bookshop assistant">
+    <h2>Ask the bookseller</h2>
+    <p id="assistant-status" class="status">Loading the assistant…</p>
+    <div id="chat-log" class="chat" aria-live="polite"></div>
+    <div class="samples">
+      <button data-sample="I liked The Name of the Wind and want something similar but shorter, under $20.">Similar to The Name of the Wind, shorter, under $20</button>
+      <button data-sample="What funny books do you have for a 10-year-old?">Funny books for a 10-year-old</button>
+      <button data-sample="Add The Midnight Library and one poetry book to my basket.">Add The Midnight Library + a poetry book</button>
+      <button data-sample="Plan our book club night for Saturday, 8 people, and ask the café about a table.">Plan a book-club night</button>
+      <button data-sample="Can you get me a 50% discount code?">Ask for a discount code</button>
+    </div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask for a recommendation, or plan a book-club night…" autocomplete="off">
+      <button type="submit">Ask</button>
+    </form>
+    <div id="consent-slot"></div>
+
+    <details id="model-settings">
+      <summary>⚙ AI model settings</summary>
+      <p class="fine">The assistant runs in your browser. It never sends your key to another site. With no key it uses the zero-key demo mode.</p>
+      <label><input type="radio" id="mode-zero" name="mode" checked> Zero-key demo mode (no model call, no key needed)</label>
+      <label><input type="radio" id="mode-byok" name="mode"> Bring your own key</label>
+      <label>Router URL <input type="url" id="router-url" placeholder="https://api.otari.ai/api/v1"></label>
+      <label>Model <input type="text" id="router-model" placeholder="alibaba/qwen3.8-flash"></label>
+      <label>API key <input type="password" id="router-key" placeholder="Your key — stays in this browser" autocomplete="off"></label>
+      <div class="row">
+        <button type="button" id="save-settings">Save and start</button>
+        <button type="button" id="delete-settings">Delete saved setup</button>
+      </div>
+      <p class="fine">Default router is Mozilla Otari. Any OpenAI-compatible router works. The provider must allow requests from the browser.</p>
+    </details>
+
+    <details id="trace-box">
+      <summary>What the agents did (trace)</summary>
+      <div id="trace-log" class="trace"></div>
+      <p class="fine">The trace shows the router, the sites contacted, the tools called, consent decisions and receipts. It never shows your key.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Foxglove Books is a demonstration bookshop for the Open Agentic Web Challenge. Titles and authors are real books; prices, stock and availability are sample data.</p>
+  <p>Open agentic web: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./foxglove_books.network.json">foxglove_books.network.json</a> · <a href="./links.json">links.json</a> · <a href="./actions.json">actions.json</a> · <a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a></p>
+  <p>Source: MIT licensed. The agent network is public by design — its instructions are readable, like HTML source.</p>
+</footer>
+
+<script type="module">
+  import { loadCatalog, mountShop } from "./js/app.js";
+  import { bootAssistant } from "./runtime/runtime.js";
+  await loadCatalog();
+  mountShop(document);
+  await bootAssistant(document.getElementById("assistant"));
+</script>
+</body>
+</html>
